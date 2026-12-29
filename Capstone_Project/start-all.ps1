@@ -1,8 +1,8 @@
 # 1-Click LMS Microservices Launcher (Windows PowerShell)
-$root = "C:\Projects\WTN-FullStack-Practice\Capstone-Project"
+$root = "C:\Projects\WTN-FullStack-Practice\Capstone_Project\Backend"
 
 Write-Host "1. Ensuring Docker containers (MySQL + Kafka) are running..." -ForegroundColor Cyan
-docker start lms-mysql sms-zookeeper sms-kafka 2>$null
+docker start lms-mysql lms-kafka 2>$null
 
 Write-Host "2. Starting Eureka Server (8761)..." -ForegroundColor Cyan
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd $root\eureka-server; mvn spring-boot:run"
