@@ -42,59 +42,65 @@ export default function DashboardPage() {
 
   return (
     <div className="container">
-      <div className="page-header">
+      <div className="hero-banner">
         <div>
           <h1>Welcome, {user.fullName}</h1>
-          <p style={{ color: '#64748b' }}>Role: <strong>{user.role}</strong> • Connected via Spring Cloud API Gateway</p>
+          <div className="hero-sub">
+            <span className="status-dot" />
+            <span>Role: <strong style={{ color: '#ffffff' }}>{user.role}</strong></span>
+            <span>•</span>
+            <span>Connected via Spring Cloud API Gateway</span>
+          </div>
         </div>
-        <Link to="/courses" className="btn btn-primary">
-          {user.role === 'STUDENT' ? 'Browse Courses' : 'Manage Courses'}
+        <Link to="/courses" className="btn btn-gold">
+          {user.role === 'STUDENT' ? 'Browse Courses →' : 'Manage Courses →'}
         </Link>
       </div>
 
       <div className="grid-4">
-        <div className="stat-card">
+        <div className="stat-card accent-blue">
           <div className="stat-label">Total Courses</div>
-          <div className="stat-value">{loading ? '...' : stats.courses}</div>
+          <div className="stat-value">{loading ? '—' : stats.courses}</div>
         </div>
-        <div className="stat-card">
+        <div className="stat-card accent-violet">
           <div className="stat-label">{user.role === 'STUDENT' ? 'My Enrollments' : 'Total Enrollments'}</div>
-          <div className="stat-value">{loading ? '...' : stats.enrollments}</div>
+          <div className="stat-value">{loading ? '—' : stats.enrollments}</div>
         </div>
-        <div className="stat-card">
+        <div className="stat-card accent-gold">
           <div className="stat-label">Certificates Issued</div>
-          <div className="stat-value">{loading ? '...' : stats.certificates}</div>
+          <div className="stat-value">{loading ? '—' : stats.certificates}</div>
         </div>
-        <div className="stat-card">
+        <div className="stat-card accent-emerald">
           <div className="stat-label">Kafka Events Logged</div>
-          <div className="stat-value">{loading ? '...' : stats.notifications}</div>
+          <div className="stat-value">{loading ? '—' : stats.notifications}</div>
         </div>
       </div>
 
       <div className="card">
-        <h3 style={{ marginBottom: '0.85rem' }}>
+        <h2 style={{ marginBottom: '1rem' }}>
           {user.role === 'STUDENT' ? 'My Learning Progress' : 'Recent Student Enrollments'}
-        </h3>
+        </h2>
         {myEnrollments.length === 0 ? (
-          <p style={{ color: '#64748b' }}>
-            No enrollments yet. Head to <Link to="/courses" style={{ color: '#2563eb', fontWeight: 600 }}>Courses</Link> to get started.
+          <p style={{ color: '#475569', fontWeight: 600 }}>
+            No enrollments yet. Head to{' '}
+            <Link to="/courses" style={{ color: '#2563eb', fontWeight: 800 }}>Courses</Link> to get started.
           </p>
         ) : (
           <div className="grid-2">
             {myEnrollments.map((enr) => (
-              <div key={enr.id} className="card" style={{ marginBottom: 0 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong>{enr.courseTitle}</strong>
-                  <span className="role-badge STUDENT">{enr.status}</span>
+              <div key={enr.id} className="card card-interactive card-accent-top" style={{ marginBottom: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                  <h3>{enr.courseTitle}</h3>
+                  <span className="role-badge COMPLETED">{enr.status}</span>
                 </div>
-                <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '0.25rem' }}>
+                <p style={{ fontSize: '0.88rem', color: '#475569', fontWeight: 700, marginTop: '0.4rem' }}>
                   Student: {enr.studentName} • Progress: {enr.progressPercentage}%
                 </p>
                 <div className="progress-bar-bg">
                   <div className="progress-bar-fill" style={{ width: `${enr.progressPercentage}%` }} />
                 </div>
-                <Link to={`/courses/${enr.courseId}`} className="btn btn-outline btn-sm" style={{ marginTop: '0.5rem' }}>
-                  Open Course
+                <Link to={`/courses/${enr.courseId}`} className="btn btn-primary btn-sm" style={{ marginTop: '0.65rem' }}>
+                  Open Course →
                 </Link>
               </div>
             ))}

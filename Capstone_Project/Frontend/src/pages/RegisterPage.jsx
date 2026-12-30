@@ -36,8 +36,9 @@ export default function RegisterPage() {
   return (
     <div className="auth-wrapper">
       <div className="auth-card">
-        <h2 style={{ marginBottom: '0.35rem' }}>Create LMS Account</h2>
-        <p style={{ color: '#64748b', marginBottom: '1.25rem', fontSize: '0.9rem' }}>
+        <div className="auth-brand-pill">Role-Based Access Control</div>
+        <h1 style={{ fontSize: '1.75rem', marginBottom: '0.35rem' }}>Create LMS Account</h1>
+        <p style={{ color: '#475569', marginBottom: '1.35rem', fontSize: '0.92rem', fontWeight: 600 }}>
           Register as a Student, Instructor, or Admin
         </p>
         {error && <div className="alert alert-error">{error}</div>}
@@ -53,7 +54,7 @@ export default function RegisterPage() {
             />
           </div>
           <div className="form-group">
-            <label>Email</label>
+            <label>Email Address</label>
             <input
               type="email"
               value={form.email}
@@ -68,11 +69,12 @@ export default function RegisterPage() {
               type="password"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
+              placeholder="Create a strong password"
               required
             />
           </div>
           <div className="form-group">
-            <label>Role</label>
+            <label>Account Role</label>
             <select
               value={form.role}
               onChange={(e) => setForm({ ...form, role: e.target.value })}
@@ -90,12 +92,12 @@ export default function RegisterPage() {
               onChange={(e) => setForm({ ...form, department: e.target.value })}
             />
           </div>
-          <button className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
-            {loading ? 'Creating account...' : 'Register'}
+          <button className="btn btn-primary" style={{ width: '100%', padding: '0.75rem' }} disabled={loading}>
+            {loading ? 'Creating account...' : 'Register & Enter Portal'}
           </button>
         </form>
-        <p style={{ marginTop: '1rem', fontSize: '0.88rem', textAlign: 'center', color: '#475569' }}>
-          Already registered? <Link to="/login" style={{ color: '#2563eb', fontWeight: 600 }}>Sign in</Link>
+        <p style={{ marginTop: '1.2rem', fontSize: '0.9rem', textAlign: 'center', color: '#475569', fontWeight: 600 }}>
+          Already registered? <Link to="/login" style={{ color: '#2563eb', fontWeight: 800 }}>Sign in</Link>
         </p>
       </div>
     </div>

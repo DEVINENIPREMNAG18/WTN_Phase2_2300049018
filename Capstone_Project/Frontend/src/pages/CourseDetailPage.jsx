@@ -15,7 +15,6 @@ export default function CourseDetailPage() {
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
 
-  // Forms
   const [matForm, setMatForm] = useState({ title: '', description: '', contentType: 'VIDEO', contentUrl: '' });
   const [uploadFile, setUploadFile] = useState(null);
   const [assessForm, setAssessForm] = useState({ title: '', type: 'QUIZ', description: '', totalMarks: 100, passingMarks: 60 });
@@ -150,30 +149,41 @@ export default function CourseDetailPage() {
   };
 
   if (!course) {
-    return <div className="container"><p>Loading course...</p></div>;
+    return <div className="container"><p style={{ fontWeight: 700 }}>Loading course workspace...</p></div>;
   }
 
   return (
     <div className="container">
-      <Link to="/courses" style={{ color: '#2563eb', fontSize: '0.9rem', fontWeight: 600 }}>← Back to Courses</Link>
-      <div className="card" style={{ marginTop: '0.75rem' }}>
-        <div className="page-header" style={{ marginBottom: '0.5rem' }}>
-          <div>
-            <h1>{course.title}</h1>
-            <p style={{ color: '#64748b' }}>
-              {course.category} • {course.level} • {course.durationHours} hrs • Instructor: {course.instructorName} • Avg Rating: {course.averageRating} / 5
-            </p>
-          </div>
+      <Link to="/courses" style={{ color: '#2563eb', fontSize: '0.92rem', fontWeight: 800 }}>
+        ← Back to Courses
+      </Link>
+
+      <div className="card card-accent-top" style={{ marginTop: '0.85rem' }}>
+        <div className="page-header" style={{ marginBottom: '0.4rem' }}>
+          <h1>{course.title}</h1>
+          <span className="role-badge INSTRUCTOR">{course.level}</span>
         </div>
-        <p>{course.description}</p>
+        <div className="meta-row">
+          <span className="meta-chip">{course.category}</span>
+          <span className="meta-chip">{course.durationHours} hrs</span>
+          <span className="meta-chip">Instructor: {course.instructorName}</span>
+          <span className="meta-chip rating">★ Avg Rating: {course.averageRating} / 5</span>
+        </div>
+        <p style={{ color: '#334155', fontWeight: 500 }}>{course.description}</p>
 
         {user.role === 'STUDENT' && enrollment && (
-          <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <strong>Your Progress: {enrollment.progressPercentage}% ({enrollment.status})</strong>
-              <div style={{ display: 'flex', gap: '0.4rem' }}>
+          <div style={{ marginTop: '1.25rem', paddingTop: '1.15rem', borderTop: '1.5px solid #e2e8f0' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem' }}>
+              <strong style={{ fontSize: '0.98rem', fontWeight: 800 }}>
+                Your Progress: {enrollment.progressPercentage}% ({enrollment.status})
+              </strong>
+              <div style={{ display: 'flex', gap: '0.45rem' }}>
                 {[25, 50, 75, 100].map((pct) => (
-                  <button key={pct} className="btn btn-outline btn-sm" onClick={() => handleUpdateProgress(pct)}>
+                  <button
+                    key={pct}
+                    className={`btn btn-outline btn-sm ${enrollment.progressPercentage === pct ? 'btn-pct-active' : ''}`}
+                    onClick={() => handleUpdateProgress(pct)}
+                  >
                     {pct}%
                   </button>
                 ))}
@@ -205,7 +215,7 @@ export default function CourseDetailPage() {
         <div>
           {(user.role === 'INSTRUCTOR' || user.role === 'ADMIN') && (
             <div className="card">
-              <h3 style={{ marginBottom: '0.75rem' }}>Upload Video or Document</h3>
+              <h2 style={{ marginBottom: '0.95rem', fontSize: '1.2rem' }}>Upload Video or Document</h2>
               <form onSubmit={handleAddMaterial}>
                 <div className="grid-2">
                   <div className="form-group">
@@ -235,18 +245,20 @@ export default function CourseDetailPage() {
           )}
           <div className="grid-2">
             {materials.map((m) => (
-              <div key={m.id} className="card">
+              <div key={m.id} className="card card-interactive" style={{ marginBottom: 0 }}>
                 <span className="role-badge">{m.contentType}</span>
-                <h3 style={{ marginTop: '0.4rem' }}>{m.title}</h3>
-                <p style={{ color: '#64748b', fontSize: '0.88rem', margin: '0.3rem 0 0.7rem' }}>{m.description || 'Course learning resource'}</p>
+                <h3 style={{ marginTop: '0.55rem' }}>{m.title}</h3>
+                <p style={{ color: '#475569', fontSize: '0.9rem', fontWeight: 500, margin: '0.35rem 0 0.85rem' }}>
+                  {m.description || 'Course learning resource'}
+                </p>
                 {m.contentUrl && (
                   <a
                     href={m.contentUrl.startsWith('http') ? m.contentUrl : `http://localhost:8084${m.contentUrl}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn btn-outline btn-sm"
+                    className="btn btn-primary btn-sm"
                   >
-                    Open / Download
+                    Open / Download →
                   </a>
                 )}
               </div>
@@ -259,7 +271,7 @@ export default function CourseDetailPage() {
         <div>
           {(user.role === 'INSTRUCTOR' || user.role === 'ADMIN') && (
             <div className="card">
-              <h3 style={{ marginBottom: '0.75rem' }}>Create Assignment or Online Quiz</h3>
+              <h2 style={{ marginBottom: '0.95rem', fontSize: '1.2rem' }}>Create Assignment or Online Quiz</h2>
               <form onSubmit={handleCreateAssessment}>
                 <div className="grid-2">
                   <div className="form-group">
@@ -292,27 +304,28 @@ export default function CourseDetailPage() {
           )}
 
           {assessments.map((a) => (
-            <div key={a.id} className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div key={a.id} className="card card-interactive">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                 <h3>{a.title}</h3>
                 <span className="role-badge INSTRUCTOR">{a.type}</span>
               </div>
-              <p style={{ color: '#64748b', fontSize: '0.88rem', margin: '0.3rem 0' }}>
+              <p style={{ color: '#475569', fontSize: '0.88rem', fontWeight: 700, margin: '0.35rem 0' }}>
                 Total Marks: {a.totalMarks} • Passing Marks: {a.passingMarks}
               </p>
-              <p style={{ marginBottom: '0.75rem' }}>{a.description}</p>
+              <p style={{ marginBottom: '0.85rem', color: '#334155' }}>{a.description}</p>
               {user.role === 'STUDENT' && (
                 <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
                   {a.type === 'QUIZ' ? (
                     <>
-                      <label style={{ fontSize: '0.85rem', fontWeight: 600 }}>Quiz Score:</label>
+                      <label style={{ fontSize: '0.88rem', fontWeight: 700 }}>Quiz Score:</label>
                       <input
                         type="number"
                         min="0"
                         max={a.totalMarks}
                         value={quizScore}
                         onChange={(e) => setQuizScore(e.target.value)}
-                        style={{ width: '90px', padding: '0.4rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                        className="search-input"
+                        style={{ width: '100px' }}
                       />
                     </>
                   ) : (
@@ -320,7 +333,8 @@ export default function CourseDetailPage() {
                       placeholder="Paste your assignment answer or GitHub link..."
                       value={submissionText}
                       onChange={(e) => setSubmissionText(e.target.value)}
-                      style={{ flex: 1, padding: '0.45rem', borderRadius: '6px', border: '1px solid #cbd5e1' }}
+                      className="search-input"
+                      style={{ flex: 1 }}
                     />
                   )}
                   <button className="btn btn-success btn-sm" onClick={() => handleSubmitAssessment(a)}>
@@ -336,7 +350,7 @@ export default function CourseDetailPage() {
       {tab === 'feedback' && (
         <div>
           <div className="card">
-            <h3 style={{ marginBottom: '0.75rem' }}>Leave Feedback & Rating</h3>
+            <h2 style={{ marginBottom: '0.95rem', fontSize: '1.2rem' }}>Leave Feedback & Rating</h2>
             <form onSubmit={handleAddFeedback}>
               <div className="grid-2">
                 <div className="form-group">
@@ -359,8 +373,13 @@ export default function CourseDetailPage() {
           </div>
           {feedbacks.map((fb) => (
             <div key={fb.id} className="card">
-              <strong>{fb.studentName || `Student #${fb.studentId}`}</strong> — {'★'.repeat(fb.rating)}{'☆'.repeat(5 - fb.rating)}
-              <p style={{ marginTop: '0.35rem', color: '#334155' }}>{fb.comment}</p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <strong style={{ fontWeight: 800 }}>{fb.studentName || `Student #${fb.studentId}`}</strong>
+                <span style={{ color: '#d97706', fontSize: '1.05rem', letterSpacing: '2px' }}>
+                  {'★'.repeat(fb.rating)}{'☆'.repeat(5 - fb.rating)}
+                </span>
+              </div>
+              <p style={{ marginTop: '0.45rem', color: '#334155', fontWeight: 500 }}>{fb.comment}</p>
             </div>
           ))}
         </div>

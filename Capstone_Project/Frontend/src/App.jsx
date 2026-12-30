@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import InteractiveEffects from './components/InteractiveEffects';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -13,10 +14,29 @@ import UsersPage from './pages/UsersPage';
 
 export default function App() {
   const { isAuthenticated } = useAuth();
+  const [theme, setTheme] = useState(() => localStorage.getItem('lms-theme') || 'light');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('lms-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   return (
     <>
-      {isAuthenticated && <Navbar />}
+      <InteractiveEffects theme={theme} toggleTheme={toggleTheme} />
+      {isAuthenticated ? (
+        <Navbar theme={theme} toggleTheme={toggleTheme} />
+      ) : (
+        <button
+          className="theme-toggle-btn auth-theme-float"
+          onClick={toggleTheme}
+          title="Switch Light / Dark Mode"
+        >
+          {theme === 'dark' ? '☀ Light Mode' : '☾ Dark Mode'}
+        </button>
+      )}
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />

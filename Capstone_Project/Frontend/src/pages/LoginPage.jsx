@@ -27,14 +27,15 @@ export default function LoginPage() {
   return (
     <div className="auth-wrapper">
       <div className="auth-card">
-        <h2 style={{ marginBottom: '0.35rem' }}>LMS Sign In</h2>
-        <p style={{ color: '#64748b', marginBottom: '1.25rem', fontSize: '0.9rem' }}>
-          Learning Management System — Spring Boot Microservices
+        <div className="auth-brand-pill">Spring Boot • Eureka • Kafka</div>
+        <h1 style={{ fontSize: '1.75rem', marginBottom: '0.35rem' }}>Welcome Back</h1>
+        <p style={{ color: '#475569', marginBottom: '1.4rem', fontSize: '0.92rem', fontWeight: 600 }}>
+          Sign in to your Learning Management System workspace
         </p>
         {error && <div className="alert alert-error">{error}</div>}
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label>Email</label>
+            <label>Email Address</label>
             <input
               type="email"
               value={email}
@@ -49,16 +50,16 @@ export default function LoginPage() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder="Enter your password"
               required
             />
           </div>
-          <button className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign In'}
+          <button className="btn btn-primary" style={{ width: '100%', padding: '0.75rem' }} disabled={loading}>
+            {loading ? 'Signing in...' : 'Sign In to Portal'}
           </button>
         </form>
-        <p style={{ marginTop: '1rem', fontSize: '0.88rem', textAlign: 'center', color: '#475569' }}>
-          New user? <Link to="/register" style={{ color: '#2563eb', fontWeight: 600 }}>Create an account</Link>
+        <p style={{ marginTop: '1.25rem', fontSize: '0.9rem', textAlign: 'center', color: '#475569', fontWeight: 600 }}>
+          New user? <Link to="/register" style={{ color: '#2563eb', fontWeight: 800 }}>Create an account</Link>
         </p>
       </div>
     </div>

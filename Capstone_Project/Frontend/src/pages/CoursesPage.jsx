@@ -69,17 +69,23 @@ export default function CoursesPage() {
   return (
     <div className="container">
       <div className="page-header">
-        <h1>Courses Catalog</h1>
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+        <div>
+          <h1>Courses Catalog</h1>
+          <p style={{ color: '#475569', fontWeight: 600, fontSize: '0.92rem' }}>
+            Explore available microservices-backed courses and workspaces
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <input
             type="text"
+            className="search-input"
             placeholder="Search courses..."
             value={keyword}
             onChange={(e) => {
               setKeyword(e.target.value);
               fetchCourses(e.target.value);
             }}
-            style={{ padding: '0.5rem 0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+            style={{ width: '250px' }}
           />
           {(user.role === 'INSTRUCTOR' || user.role === 'ADMIN') && (
             <button className="btn btn-primary" onClick={() => setShowForm(!showForm)}>
@@ -93,8 +99,8 @@ export default function CoursesPage() {
       {error && <div className="alert alert-error">{error}</div>}
 
       {showForm && (
-        <div className="card">
-          <h3 style={{ marginBottom: '0.9rem' }}>Create New Course</h3>
+        <div className="card card-accent-top">
+          <h2 style={{ marginBottom: '1rem' }}>Create New Course</h2>
           <form onSubmit={handleCreate}>
             <div className="grid-2">
               <div className="form-group">
@@ -153,21 +159,28 @@ export default function CoursesPage() {
 
       {courses.length === 0 ? (
         <div className="card">
-          <p style={{ color: '#64748b' }}>No courses found. An Instructor or Admin can create the first course above.</p>
+          <p style={{ color: '#475569', fontWeight: 600 }}>
+            No courses found. An Instructor or Admin can create the first course above.
+          </p>
         </div>
       ) : (
         <div className="grid-2">
           {courses.map((c) => (
-            <div key={c.id} className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
-                <h3>{c.title}</h3>
-                <span className="role-badge">{c.level}</span>
+            <div key={c.id} className="card card-interactive card-accent-top" style={{ marginBottom: 0 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.6rem' }}>
+                <h2 style={{ fontSize: '1.3rem' }}>{c.title}</h2>
+                <span className="role-badge INSTRUCTOR">{c.level}</span>
               </div>
-              <p style={{ fontSize: '0.86rem', color: '#64748b', margin: '0.3rem 0 0.65rem' }}>
-                {c.category} • {c.durationHours} hrs • Instructor: {c.instructorName || `#${c.instructorId}`} • Rating: {c.averageRating || 0} / 5
+              <div className="meta-row">
+                <span className="meta-chip">{c.category}</span>
+                <span className="meta-chip">{c.durationHours} hrs</span>
+                <span className="meta-chip">Instructor: {c.instructorName || `#${c.instructorId}`}</span>
+                <span className="meta-chip rating">★ {c.averageRating || 0} / 5</span>
+              </div>
+              <p style={{ fontSize: '0.94rem', marginBottom: '1.15rem', color: '#334155', fontWeight: 500 }}>
+                {c.description}
               </p>
-              <p style={{ fontSize: '0.92rem', marginBottom: '1rem', color: '#334155' }}>{c.description}</p>
-              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
                 <Link to={`/courses/${c.id}`} className="btn btn-outline btn-sm">Open Workspace</Link>
                 {user.role === 'STUDENT' && (
                   <button className="btn btn-primary btn-sm" onClick={() => handleEnroll(c.id)}>
