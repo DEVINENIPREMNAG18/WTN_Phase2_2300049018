@@ -1,3 +1,8 @@
+## Live Demo Website
+- **Live LMS Portal (GitHub Pages):** https://devinenipremnag18.github.io/WTN_Phase2_2300049018/
+- **Demo Accounts:** Student (prem@lms.edu / prem123) | Instructor (
+ag@lms.edu / 
+ag123) — or register any new account directly on the site.
 # Learning Management System (LMS) — WTN Phase 2 Capstone Project
 
 End-to-end full-stack **Learning Management System (LMS)** built with **Spring Boot 3.2.5 Microservices**, **Spring Cloud (Eureka + API Gateway + OpenFeign)**, **Resilience4J**, **Spring Security 6 + JWT RBAC**, **MySQL 8**, **Apache Kafka**, **Swagger/OpenAPI**, **JUnit 5 + Mockito**, and **React JS + Vite**.
